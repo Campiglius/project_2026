@@ -116,8 +116,11 @@ def get_user(username: str, session: SessionDep):
 """"""
 
 
-@router.post("/users", response_model=User)
+@router.post("/users", response_model=User, status_code=201)
+"""richiesta API per aggiungere un utente al database"""
 def create_user(user: UserCreate, session: SessionDep):
+    if session.get(User, user.username) is None:
+        raise HTTPException(status_code=409, detail="User already exists")
     db_user = User(
         name=user.name,
         email=user.email,
@@ -127,7 +130,6 @@ def create_user(user: UserCreate, session: SessionDep):
     session.commit()
     session.refresh(db_user)
     return db_user
-"""richiesta API per aggiungere un utente al database"""
 
 
 @router.delete("/users", status_code=200)
