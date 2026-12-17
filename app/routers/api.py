@@ -104,7 +104,7 @@ def register_to_event(id: int, db_user:UserCreate , session: SessionDep, respons
 @router.get("/users", response_model=list[User])
 def list_users(session: SessionDep):
     return session.exec(select(User)).all()
-"""""
+""""
 
 
 @router.get("/users/{username}", response_model=User)
