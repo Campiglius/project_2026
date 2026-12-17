@@ -42,7 +42,7 @@ def create_event(event: EventCreate, session: SessionDep):
     session.commit()
     session.refresh(db_event)
     return db_event
-"""crea un evento e aggiunge le informazioni di titolo, descrizione, data normalizzata e luogo al database"""
+"""Crea un evento e aggiunge le informazioni di titolo, descrizione, data normalizzata e luogo al database"""
 
 
 @router.put("/events/{id}", response_model=Event)
