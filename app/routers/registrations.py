@@ -1,11 +1,11 @@
-from fastapi import  HTTPException
+from fastapi import APIRouter, HTTPException
 from sqlmodel import  select
 from app.data.db import SessionDep
 from app.models.event import Event
 from app.models.user import User
 from app.models.registration import Registration
 
-
+router = APIRouter()
 
 @router.get("/registrations", response_model=list[Registration])
 def list_registrations(session: SessionDep):
