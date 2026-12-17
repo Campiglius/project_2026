@@ -10,7 +10,7 @@ router = APIRouter()
 @router.get("/registrations", response_model=list[Registration])
 def list_registrations(session: SessionDep):
     return session.exec(select(Registration)).all()
-"""richiesta API per mostrare tutte le registrazioni inerenti ad un evento"""
+"""Mostra tutte le registrazioni """
 
 
 @router.delete("/registrations")
