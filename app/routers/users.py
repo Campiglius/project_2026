@@ -1,4 +1,4 @@
-from fastapi import  APIRouter, HTTPException, Response
+from fastapi import  APIRouter, HTTPException
 from sqlmodel import  select, delete
 from datetime import datetime, timezone
 from app.data.db import SessionDep

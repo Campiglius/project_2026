@@ -6,7 +6,6 @@ from app.models.event import Event, EventCreate
 from app.models.user import User, UserCreate
 from app.models.registration import Registration
 
-
 router = APIRouter()
 
 def normalize_utc(dt: datetime) -> datetime:
