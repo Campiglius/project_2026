@@ -30,5 +30,6 @@ def delete_registrations(username: str, event_id: int, session: SessionDep):
     session.delete(registration)
     session.commit()
     return {"detail": "Registration deleted"}
-"""Cancella una registrazione dal database identificata da event_id e username dell'utente registrato"""
-"""Restituisce errore in caso di evento non esistente, username non esistente o registrazione non esistente all'interno del database"""
+"""Cancella una registrazione dal database identificata da event_id e username dell'utente registrato,
+Restituisce errore in caso di evento non esistente,
+username non esistente o registrazione non esistente all'interno del database"""
