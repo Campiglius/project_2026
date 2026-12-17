@@ -98,7 +98,7 @@ def register_to_event(id: int, db_user:UserCreate , session: SessionDep, respons
         response.status_code = 201
     session.commit()
     return {"username": db_user.username, "event_id": id}
-""""""
+"""subaru baracca"""
 
 
 @router.get("/users", response_model=list[User])
