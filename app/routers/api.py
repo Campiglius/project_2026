@@ -18,7 +18,7 @@ def normalize_utc(dt: datetime) -> datetime:
 @router.get("/users", response_model=list[User])
 def list_users(session: SessionDep):
     return session.exec(select(User)).all()
-""""
+""""""
 
 
 @router.get("/users/{username}", response_model=User)
