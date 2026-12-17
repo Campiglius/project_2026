@@ -3,6 +3,9 @@ from sqlmodel import  select, delete
 from datetime import datetime, timezone
 from app.data.db import SessionDep
 from app.models.user import User, UserCreate
+from models.registration import Registration
+from routers import registrations
+
 router = APIRouter()
 
 def normalize_utc(dt: datetime) -> datetime:
@@ -56,6 +59,9 @@ def delete_user(username: str, session: SessionDep):
     db_user = session.get(User, username)
     if db_user is None:
         raise HTTPException(status_code=404, detail="User not found")
+    registrations = session.exec(select(Registration).where(Registration.username == username)).all()
+    for registration in registrations:
+        session.delete(registration)
     session.delete(db_user)
     session.commit()
     return {"deleted": True, "username": username}
