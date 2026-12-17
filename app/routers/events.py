@@ -105,3 +105,4 @@ def register_to_event(id: int, db_user:UserCreate , session: SessionDep, respons
     return {"username": db_user.username, "event_id": id}
 """Registra un utente ad uno specifico evento, restituisce errore se non trova l'id evento,
 in caso non esista registrazione la crea"""
+"""In caso non esista un utente lo crea e aggiunge al database"""
