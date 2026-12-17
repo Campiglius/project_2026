@@ -5,9 +5,10 @@ import os
 from faker import Faker
 from app.config import config
 
-from app.models.event import Event  #NOQA
-from app.models.user import User  #NOQA
+from app.models.event import Event  # NOQA
+from app.models.user import User  # NOQA
 from app.models.registration import Registration  # NOQA
+
 
 sqlite_file_name = config.root_dir / "data/database.db"
 sqlite_url = f"sqlite:///{sqlite_file_name}"
