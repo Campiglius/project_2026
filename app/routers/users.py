@@ -3,9 +3,7 @@ from sqlmodel import  select, delete
 from datetime import datetime, timezone
 from app.data.db import SessionDep
 from app.models.user import User, UserCreate
-from models.registration import Registration
-from routers import registrations
-
+from app.models.registration import Registration
 router = APIRouter()
 
 def normalize_utc(dt: datetime) -> datetime:
