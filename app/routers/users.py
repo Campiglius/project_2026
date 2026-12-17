@@ -65,5 +65,5 @@ def delete_user(username: str, session: SessionDep):
     session.delete(db_user)
     session.commit()
     return {"deleted": True, "username": username}
-"""Cancella un utente dal database in base all'username indicato cancellando tutte le registrazioni a lui associate"""
-"""Restituisce errore in caso lo username indicato non sia presente nel database"""
+"""Cancella un utente dal database in base all'username indicato cancellando tutte le registrazioni a lui associate
+Restituisce errore in caso lo username indicato non sia presente nel database"""

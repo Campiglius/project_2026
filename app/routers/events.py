@@ -18,7 +18,7 @@ def normalize_utc(dt: datetime) -> datetime:
 @router.get("/events", response_model=list[Event])
 def list_events(session: SessionDep):
     return session.exec(select(Event)).all()
-"""richiesta API per visualizzare l'elenco di tutti gli eventi"""
+"""Stampa una lista di tutti gli eventi all'interno del database con le loro informazioni"""
 
 
 @router.get("/events/{id}", response_model=Event)
@@ -27,7 +27,7 @@ def get_event(id: int, session: SessionDep):
     if event is None:
         raise HTTPException(status_code=404, detail="Event not found")
     return event
-"""richiesta API per visualizzare un singolo evento in base all'id"""
+"""Stampa le informazioni di un evento nel database in base al suo id"""
 
 
 @router.post("/events", response_model=Event, status_code=201)
@@ -42,7 +42,7 @@ def create_event(event: EventCreate, session: SessionDep):
     session.commit()
     session.refresh(db_event)
     return db_event
-"""richiesta API per creare un nuovo evento specificando nome, descrizione, data e ora(normalizzata al fuso utc) e luogo"""
+"""crea un evento e aggiunge le informazioni di titolo, descrizione, data normalizzata e luogo al database"""
 
 
 @router.put("/events/{id}", response_model=Event)
@@ -59,7 +59,7 @@ def update_event(id: int, event: EventCreate, session: SessionDep):
     session.commit()
     session.refresh(db_event)
     return db_event
-"""richiesta API per aggiornare i dettagli di un evento (identificato dall'id)"""
+"""aggiorna l'evento con le nuove informazioni fornite, restituisce un errore in caso non esista l'id evento selezionato"""
 
 
 @router.delete("/events", status_code=200)
@@ -67,7 +67,7 @@ def delete_all_event(session: SessionDep):
     result = session.exec(delete(Event))
     session.commit()
     return {"deleted count": result.rowcount}
-"""richiesta API per cancellare tutti gli eventi, restituisce il numero di eventi cancellati"""
+"""Elimina tutti gli eventi presenti all'interno del database"""
 
 
 @router.delete("/events/{id}", status_code=200)
@@ -81,7 +81,8 @@ def delete_event(id: int, session: SessionDep):
     session.delete(db_event)
     session.commit()
     return {"deleted": True, "id": id}
-"""richista API per cancellare un singolo evento in base all'id, restituisce l'id dell'evento cancellato"""
+"""Cancella un evento dal database in base all'id indicato restituendo l'id evento,
+ altrimenti restituisce errore in caso non esista l'id evento selezionato"""
 
 
 @router.post("/events/{id}/register")
