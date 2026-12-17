@@ -10,7 +10,7 @@ router = APIRouter()
 @router.get("/registrations", response_model=list[Registration])
 def list_registrations(session: SessionDep):
     return session.exec(select(Registration)).all()
-"""Mostra tutte le registrazioni """
+"""Mostra tutte le registrazioni all'interno del database"""
 
 
 @router.delete("/registrations")
@@ -30,4 +30,5 @@ def delete_registrations(username: str, event_id: int, session: SessionDep):
     session.delete(registration)
     session.commit()
     return {"detail": "Registration deleted"}
-"""richiesta API per cancellare una singola registrazione in base ad username ed id dell'evento"""
+"""Cancella una registrazione dal database identificata da event_id e username dell'utente registrato"""
+"""Restituisce errore in caso di evento non esistente, username non esistente o registrazione non esistente all'interno del database"""
