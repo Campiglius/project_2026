@@ -22,7 +22,7 @@ def list_users(session: SessionDep):
     return session.exec(select(User)).all()
 
 
-@router.get("/users/{username}", response_model=User)
+@router.get("/users/{username}", response_model=User, status_code=200)
 def get_user(username: str, session: SessionDep):
     """Stampa le informazioni di un singolo utente nel database in base al suo username"""
 
@@ -36,7 +36,7 @@ def get_user(username: str, session: SessionDep):
 def create_user(user: UserCreate, session: SessionDep):
     """Aggiunge un utente e le sue informazioni al database, restituendo un errore in caso l'username inserito sia già presente"""
 
-    if session.get(User, user.username) is None:
+    if session.get(User, user.username) is not None:
         raise HTTPException(status_code=409, detail="User already exists")
     db_user = User(
         name=user.name,
