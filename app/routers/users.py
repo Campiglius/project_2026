@@ -2,9 +2,7 @@ from fastapi import  APIRouter, HTTPException, Response
 from sqlmodel import  select, delete
 from datetime import datetime, timezone
 from app.data.db import SessionDep
-from app.models.event import Event, EventCreate
 from app.models.user import User, UserCreate
-from app.models.registration import Registration
 router = APIRouter()
 
 def normalize_utc(dt: datetime) -> datetime:
@@ -62,29 +60,3 @@ def delete_user(username: str, session: SessionDep):
     session.commit()
     return {"deleted": True, "username": username}
 """richista API per cancellare un singolo utente in base all'id, restituisce l'id dell'utente cancellato"""
-
-
-@router.get("/registrations", response_model=list[Registration])
-def list_registrations(session: SessionDep):
-    return session.exec(select(Registration)).all()
-"""richiesta API per mostrare tutte le registrazioni inerenti ad un evento"""
-
-
-@router.delete("/registrations")
-def delete_registrations(username: str, event_id: int, session: SessionDep):
-    event = session.get(Event, event_id)
-    if event is None:
-        raise HTTPException(status_code=404, detail="Event not found")
-
-    user = session.get(User, username)
-    if user is None:
-        raise HTTPException(status_code=404, detail="User not found")
-
-    registration = session.get(Registration, (username, event.id))
-    if registration is None:
-        raise HTTPException(status_code=404, detail="Registration not found")
-
-    session.delete(registration)
-    session.commit()
-    return {"detail": "Registration deleted"}
-"""richiesta API per cancellare una singola registrazione in base ad username ed id dell'evento"""
