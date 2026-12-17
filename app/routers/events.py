@@ -82,7 +82,7 @@ def delete_event(id: int, session: SessionDep):
     session.commit()
     return {"deleted": True, "id": id}
 """Cancella un evento dal database in base all'id indicato restituendo l'id evento,
- altrimenti restituisce errore in caso non esista l'id evento selezionato"""
+altrimenti restituisce errore in caso non esista l'id evento selezionato"""
 
 
 @router.post("/events/{id}/register")
@@ -103,3 +103,5 @@ def register_to_event(id: int, db_user:UserCreate , session: SessionDep, respons
         response.status_code = 201
     session.commit()
     return {"username": db_user.username, "event_id": id}
+"""registra un utente ad uno specifico evento, restituisce errore se non trova l'id evento,
+in caso non esista registrazione la crea"""
