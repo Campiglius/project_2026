@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from app.data.db import SessionDep
 from app.models.user import User, UserCreate
 from app.models.registration import Registration
+
 router = APIRouter()
 
 def normalize_utc(dt: datetime) -> datetime:
@@ -17,7 +18,7 @@ def normalize_utc(dt: datetime) -> datetime:
 @router.get("/users", response_model=list[User])
 def list_users(session: SessionDep):
     return session.exec(select(User)).all()
-""""""
+"""Stampa una lista di tutti gli utenti all'interno del database con le loro informazioni"""
 
 
 @router.get("/users/{username}", response_model=User)
@@ -26,7 +27,7 @@ def get_user(username: str, session: SessionDep):
     if user is None:
         raise HTTPException(status_code=404, detail="User not found")
     return user
-""""""
+"""Stampa le informazioni di un singolo utente nel database in base al suo username"""
 
 
 @router.post("/users", response_model=User, status_code=201)
@@ -42,14 +43,15 @@ def create_user(user: UserCreate, session: SessionDep):
     session.commit()
     session.refresh(db_user)
     return db_user
-"""richiesta API per aggiungere un utente al database"""
+"""Aggiunge un utente e le sue informazioni al database, restituendo un errore in caso l'username inserito sia già presente"""
+
 
 @router.delete("/users", status_code=200)
 def delete_all_user(session: SessionDep):
     result = session.exec(delete(User))
     session.commit()
     return {"deleted count": result.rowcount}
-"""richiesta API per cancellare tutti gli utente, restituisce il numero di utente cancellati"""
+"""Elimina tutti gli utenti presenti all'interno del database"""
 
 
 @router.delete("/users/{username}", status_code=200)
@@ -63,4 +65,5 @@ def delete_user(username: str, session: SessionDep):
     session.delete(db_user)
     session.commit()
     return {"deleted": True, "username": username}
-"""richista API per cancellare un singolo utente in base all'id, restituisce l'id dell'utente cancellato"""
+"""Cancella un utente dal database in base all'username indicato cancellando tutte le registrazioni a lui associate"""
+"""Restituisce errore in caso lo username indicato non sia presente nel database"""
