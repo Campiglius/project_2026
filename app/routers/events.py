@@ -48,11 +48,13 @@ def create_event(event: EventCreate, session: SessionDep):
 
 @router.put("/events/{id}", response_model=Event)
 def update_event(id: int, event: EventCreate, session: SessionDep):
-    """Aggiorna l'evento con le nuove informazioni fornite,
-    restituisce un errore in caso non esista l'id evento selezionato"""
+    """Aggiorna l'evento con le nuove informazioni fornite"""
+
     db_event = session.get(Event, id)
     if db_event is None:
         raise HTTPException(status_code=404, detail="Event not found")
+    """Restiusce errore in caso non di evento non esistente"""
+
     db_event.title = event.title
     db_event.description = event.description
     db_event.date = normalize_utc(event.date)
@@ -67,6 +69,7 @@ def update_event(id: int, event: EventCreate, session: SessionDep):
 @router.delete("/events", status_code=200)
 def delete_all_event(session: SessionDep):
     """Elimina tutti gli eventi presenti all'interno del database"""
+
     result = session.exec(delete(Event))
     session.commit()
     return {"deleted count": result.rowcount}
@@ -74,11 +77,12 @@ def delete_all_event(session: SessionDep):
 
 @router.delete("/events/{id}", status_code=200)
 def delete_event(id: int, session: SessionDep):
-    """Cancella un evento dal database in base all'id indicato restituendo l'id evento,
-    altrimenti restituisce errore in caso non esista l'id evento selezionato"""
+    """Cancella un evento dal database in base all'id indicato restituendo l'id evento"""
+
     db_event = session.get(Event, id)
     if db_event is None:
         raise HTTPException(status_code=404, detail="Event not found")
+    """Restituisce errore in caso l'evento indicato non esista"""
     registrations = session.exec(select(Registration).where(Registration.event_id == id)).all()
     for registration in registrations:
         session.delete(registration)
@@ -90,22 +94,24 @@ def delete_event(id: int, session: SessionDep):
 
 @router.post("/events/{id}/register")
 def register_to_event(id: int, db_user:UserCreate , session: SessionDep, response: Response):
-    """Registra un utente ad uno specifico evento, restituisce errore se non trova l'id evento,
-    in caso non esista registrazione la crea
-    In caso non esista un utente lo crea e aggiunge al database"""
+    """Registra un utente ad uno specifico evento"""
+
     db_event = session.get(Event, id)
     if db_event is None:
         raise HTTPException(status_code=404, detail="Event not found")
+    """Restituisce errore in caso di evento non esistente"""
 
     user = session.get(User, db_user.username)
     if user is None:
         user = User.model_validate(db_user)
         session.add(user)
         response.status_code = 201
+    """Se l'utente indicato non esiste lo crea e aggiunge al database"""
 
     registration = session.get(Registration,(db_user.username, id))
     if registration is None:
         session.add(Registration(username=db_user.username, event_id=id))
         response.status_code = 201
+
     session.commit()
     return {"username": db_user.username, "event_id": id}
