@@ -59,7 +59,7 @@ def update_event(id: int, event: EventCreate, session: SessionDep):
     session.commit()
     session.refresh(db_event)
     return db_event
-"""aggiorna l'evento con le nuove informazioni fornite, restituisce un errore in caso non esista l'id evento selezionato"""
+"""Aggiorna l'evento con le nuove informazioni fornite, restituisce un errore in caso non esista l'id evento selezionato"""
 
 
 @router.delete("/events", status_code=200)
@@ -103,5 +103,6 @@ def register_to_event(id: int, db_user:UserCreate , session: SessionDep, respons
         response.status_code = 201
     session.commit()
     return {"username": db_user.username, "event_id": id}
-"""registra un utente ad uno specifico evento, restituisce errore se non trova l'id evento,
+"""Registra un utente ad uno specifico evento, restituisce errore se non trova l'id evento,
 in caso non esista registrazione la crea"""
+"""In caso non esista un utente lo crea e aggiunge al database"""
