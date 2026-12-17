@@ -127,7 +127,7 @@ def create_user(user: UserCreate, session: SessionDep):
     session.commit()
     session.refresh(db_user)
     return db_user
-""""""
+"""subaru baraccca"""
 
 
 @router.delete("/users", status_code=200)
