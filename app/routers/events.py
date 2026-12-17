@@ -76,6 +76,9 @@ def delete_event(id: int, session: SessionDep):
     db_event = session.get(Event, id)
     if db_event is None:
         raise HTTPException(status_code=404, detail="Event not found")
+    registrations = session.exec(select(Registration).where(Registration.event_id == id)).all()
+    for registration in registrations:
+        session.delete(registration)
     session.delete(db_event)
     session.commit()
     return {"deleted": True, "id": id}
