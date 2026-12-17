@@ -18,12 +18,14 @@ def normalize_utc(dt: datetime) -> datetime:
 @router.get("/users", response_model=list[User])
 def list_users(session: SessionDep):
     """Stampa una lista di tutti gli utenti all'interno del database con le loro informazioni"""
+
     return session.exec(select(User)).all()
 
 
 @router.get("/users/{username}", response_model=User)
 def get_user(username: str, session: SessionDep):
     """Stampa le informazioni di un singolo utente nel database in base al suo username"""
+
     user = session.get(User, username)
     if user is None:
         raise HTTPException(status_code=404, detail="User not found")
@@ -33,6 +35,7 @@ def get_user(username: str, session: SessionDep):
 @router.post("/users", response_model=User, status_code=201)
 def create_user(user: UserCreate, session: SessionDep):
     """Aggiunge un utente e le sue informazioni al database, restituendo un errore in caso l'username inserito sia già presente"""
+
     if session.get(User, user.username) is None:
         raise HTTPException(status_code=409, detail="User already exists")
     db_user = User(
@@ -49,6 +52,7 @@ def create_user(user: UserCreate, session: SessionDep):
 @router.delete("/users", status_code=200)
 def delete_all_user(session: SessionDep):
     """Elimina tutti gli utenti presenti all'interno del database"""
+
     result = session.exec(delete(User))
     session.commit()
     return {"deleted count": result.rowcount}
