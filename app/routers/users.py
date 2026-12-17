@@ -11,7 +11,7 @@ def normalize_utc(dt: datetime) -> datetime:
     if dt.tzinfo is None:
         return dt.replace(tzinfo=timezone.utc)
     return dt.astimezone(timezone.utc)
-"""Normaliziamo datetime per il fuso orario utcc"""
+"""Normaliziamo datetime per il fuso orario utc"""
 
 
 
